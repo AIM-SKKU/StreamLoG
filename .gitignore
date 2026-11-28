@@ -1,0 +1,6 @@
+# macOS Finder metadata
+.DS_Store
+._*
+
+# Local manuscript excluded from the shared project page
+/assets/streamlog-paper.pdf

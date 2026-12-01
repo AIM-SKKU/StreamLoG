@@ -22,7 +22,7 @@ window.PAPER = {
   authorNote: "* Corresponding author",
   venue: {},
   resources: [
-    { label: "Paper", icon: "paper", url: "https://arxiv.org", primary: true },
+    { label: "Paper", icon: "paper", url: "https://arxiv.org/abs/2611.38573", primary: true },
     { label: "Code", icon: "code", url: "https://github.com/AIM-SKKU/StreamLoG" }, 
     { label: "Poster", icon: "poster", url: "" },
     // { label: "BibTeX", icon: "link", url: "#citation" }

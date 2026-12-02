@@ -116,7 +116,15 @@ function renderPaper(paper) {
       const signs = entries(a.affiliations).join(",") + str(a.note);
       return `<span>${link(a.url, escape(a.name))}${signs ? `<sup>${escape(signs)}</sup>` : ""}</span>`;
     }).join(" ");
-    const affiliations = entries(paper.affiliations).map((name, i) => name ? `<span><sup>${i + 1}</sup> ${escape(name)}</span>` : "").join(" ");
+    // An affiliation is a name, or { name, logo, logoDark, url, round, height } to show the institution's logo beside it.
+    const affiliations = entries(paper.affiliations).map((entry, i) => {
+      const item = typeof entry === "string" ? { name: entry } : entry ?? {};
+      if (!item.name) return "";
+      const size = Number(item.height) > 0 ? ` style="--logo-h:${Number(item.height)}em"` : "";
+      const logo = url(item.logo) ? image(item.logo, "", `class="affiliation-logo${item.round ? " round" : ""}"${size}`, item.logoDark) : "";
+      const label = `<sup>${i + 1}</sup>${logo}<span>${escape(item.name)}</span>`;
+      return url(item.url) ? link(item.url, label, logo ? "affiliation has-logo" : "affiliation") : `<span class="${logo ? "affiliation has-logo" : "affiliation"}">${label}</span>`;
+    }).join(" ");
     const buttons = entries(paper.resources).filter(r => r?.label && (url(r.url) || r.pendingLabel)).map(r => {
       const symbol = ["paper", "code", "video", "poster"].includes(r.icon) ? r.icon : "link";
       const label = icon(symbol) + escape(r.label);
@@ -344,14 +352,25 @@ function renderPaper(paper) {
     <h2 class="section-title">${escape(s.heading || s.name)}</h2>${s.body}</section>`).join("");
   const brand = lab.name ? link(lab.url, (lab.logo ? image(lab.logo, "", 'width="27" height="30"', lab.logoDark) : "") + `<span class="brand-type"><strong>${escape(lab.name)}</strong>${lab.institution ? `<span class="brand-school">${escape(lab.institution)}</span>` : ""}</span>`, "brand") : "";
   const identity = brand || (lab.institution ? `<span class="brand-school">${escape(lab.institution)}</span>` : "");
-  const signature = identity && url(lab.landmark)
-    ? `<div class="brand-signature">${identity}${image(lab.landmark, "", 'class="brand-landmark" aria-hidden="true" width="480" height="160"', lab.landmarkDark)}</div>`
+  const partnerMarks = entries(lab.partners).filter(p => url(p?.logo)).map(p => {
+    const height = Number(p.height) > 0 ? ` style="--logo-h:${Number(p.height)}rem"` : "";
+    const mark = image(p.logo, p.name || "", `class="partner-logo"${height}`, p.logoDark);
+    return url(p.url) ? link(p.url, mark, "partner") : `<span class="partner">${mark}</span>`;
+  }).join("");
+  const partners = partnerMarks ? `<div class="partners">${partnerMarks}</div>` : "";
+  const landmark = url(lab.landmark) ? image(lab.landmark, "", 'class="brand-landmark" aria-hidden="true" width="480" height="160"', lab.landmarkDark) : "";
+  // lab.landmarkPlacement: "header" (default), "footer", or "auto" (header on wide screens, footer on narrow ones).
+  const placement = ["footer", "auto"].includes(lab.landmarkPlacement) ? lab.landmarkPlacement : "header";
+  const headLandmark = placement === "footer" ? "" : landmark;
+  const signature = identity && (headLandmark || partners)
+    ? `<div class="brand-signature">${identity}${headLandmark}${partners}</div>`
     : identity;
   const works = moreWorks();
   const themeButton = `<button type="button" id="theme-toggle" class="theme-switch" aria-label="Dark mode" aria-pressed="false"><span class="night-icon">${icon("moon")}</span><span class="day-icon">${icon("sun")}</span><span class="theme-label">Dark</span></button>`;
   const head = `<header class="site-head"><div class="bar">${signature}${nav ? `<nav class="section-nav" aria-label="Paper sections">${nav}</nav>` : ""}<div class="header-actions">${themeButton}${works}</div></div></header>`;
   const credits = entries(paper.credits).filter(c => c?.label).map(c => link(c.url, escape(c.label))).join(" · ");
-  const footer = lab.name || credits ? `<footer><div class="foot-inner">${lab.name ? link(lab.url,escape(lab.name),"footer-lab") : ""}${credits ? `<span>${credits}</span>` : ""}</div></footer>` : "";
+  const footLandmark = placement !== "header" && landmark ? `<div class="foot-landmark">${landmark}</div>` : "";
+  const footer = lab.name || credits ? `<footer${footLandmark ? ` class="has-landmark landmark-${placement}"` : ""}>${footLandmark}<div class="foot-inner">${lab.name ? link(lab.url,escape(lab.name),"footer-lab") : ""}${credits ? `<span>${credits}</span>` : ""}</div></footer>` : "";
   document.title = lab.name ? `${title} · ${lab.name}` : title;
   document.querySelector('meta[name="description"]').content = paper.tagline || title;
   if (lab.logo) {

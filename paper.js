@@ -9,7 +9,7 @@ window.PAPER = {
   lab: {
     name: "AIM Lab", institution: "Sungkyunkwan University", url: "https://aim.skku.edu/",
     logo: "assets/aim-mark.png", logoDark: "assets/aim-mark-dark.png",
-    landmark: "sources/myeongnyundang-color-vector.svg"
+    landmark: "assets/myeongnyundang.webp"
   },
   authors: [
     { name: "Hongyeob Kim", affiliations: [1], url: "https://redleaf-kim.github.io/" },
@@ -18,7 +18,10 @@ window.PAPER = {
     { name: "Tae-Hyun Oh", affiliations: [2], url: "https://ami.kaist.ac.kr/members/tae-hyun-oh" },
     { name: "Sungeun Hong", affiliations: [1], note: "*", url: "https://www.csehong.com/" }
   ],
-  affiliations: ["Sungkyunkwan University", "KAIST"],
+  affiliations: [
+    { name: "Sungkyunkwan University", logo: "assets/skku-emblem.png", url: "https://www.skku.edu/", round: true, height: 2.5 },
+    { name: "KAIST", logo: "assets/kaist-logo.png", url: "https://www.kaist.ac.kr/", height: 1.35 }
+  ],
   authorNote: "* Corresponding author",
   venue: {},
   resources: [

@@ -111,6 +111,24 @@ button, input { accent-color: var(--accent); }
   width: clamp(10rem, 18vw, 13.5rem); height: auto; min-width: 0; flex-shrink: 1;
   pointer-events: none; user-select: none;
 }
+.partners { display: flex; align-items: center; flex: none; gap: clamp(.7rem, 1.3vw, 1.15rem); padding-left: clamp(.65rem, 1.4vw, 1.3rem); border-left: 1px solid var(--line); }
+.partner { display: inline-flex; align-items: center; flex: none; }
+.partner-logo { height: var(--logo-h, 1.7rem); width: auto; display: block; }
+/* with institution logos present, the header only has room for the landmark on wide screens */
+@media (max-width: 88rem) { .brand-signature:has(.partners) .brand-landmark { display: none; } }
+@media (min-width: 88.01rem) {
+  .brand-signature:has(.partners) .brand-landmark { width: clamp(9rem, 13vw, 12rem); }
+  footer.landmark-auto { margin-top: 0; }
+  footer.landmark-auto .foot-landmark { display: none; }
+}
+@media (max-width: 34rem) {
+  /* no room beside the header buttons: the logos drop to their own line under the lab name */
+  .brand-signature:has(.partners) { flex-wrap: wrap; row-gap: .45rem; }
+  .brand-signature .partners { flex-basis: 100%; padding-left: 0; border-left: 0; }
+  html[data-theme="dark"] .brand-signature .partners:not(:has([data-dark-src])) { flex-basis: auto; margin-left: 0; padding: .25rem .8rem .25rem .45rem; }
+}
+/* dark theme: the colour logos sit together on one light plate instead of being recoloured */
+html[data-theme="dark"] .partners:not(:has([data-dark-src])) { border-left: 0; margin-left: .2rem; padding: .3rem 1rem .3rem .55rem; border-radius: 999px; background: #f3f5f7; box-shadow: 0 0 0 1px rgb(255 255 255 / .14); }
 .section-nav { display: flex; margin-left: auto; gap: 1.15rem; min-width: 0; align-items: center; overflow-x: auto; scrollbar-width: thin; padding: .35rem .18rem; }
 .section-nav a { white-space: nowrap; color: var(--muted); text-decoration: none; font-size: 1rem; font-weight: 560; }
 .section-nav a:hover { color: var(--accent); text-decoration: underline; }
@@ -155,6 +173,16 @@ button, input { accent-color: var(--accent); }
 sup { color: var(--accent); font-size: .65em; font-weight: 650; }
 .authors span, .affiliations span { white-space: nowrap; }
 .affiliations { margin: 0; gap: 0 .9rem; color: var(--muted); font-size: .89rem; }
+.affiliations:has(.has-logo) { align-items: center; gap: .5rem 1.5rem; margin-top: .55rem; }
+.affiliation { display: inline-flex; align-items: center; gap: .45rem; color: inherit; text-decoration: none; }
+.affiliation.has-logo sup { align-self: flex-start; margin-right: .12rem; }
+a.affiliation:hover span { text-decoration: underline; }
+/* The plate's padding is reserved in both themes, so the logos do not move when the theme changes. */
+.affiliation-logo { box-sizing: content-box; height: var(--logo-h, 1.6em); width: auto; display: block; flex: none; padding: .22rem .5rem; border-radius: .4rem; }
+.affiliation-logo.round { padding: .14rem; border-radius: 50%; }
+.affiliation.has-logo { gap: .28rem; }
+/* dark theme: keep the institutions' own colours on a small light plate */
+html[data-theme="dark"] .affiliation-logo:not([data-dark-src]) { background: #f3f5f7; }
 .notes { margin: .12rem 0 0; color: var(--muted); font-size: .78rem; }
 .notes span { padding-inline: .26rem; }
 .resources { margin-top: 1.3rem; gap: .55rem; }
@@ -188,8 +216,8 @@ figcaption, .table-note { margin: .55rem 0 0; color: var(--muted); font-size: va
 .section-title { margin: 0 0 clamp(1.4rem, 2.3vw, 2.1rem); text-align: left; color: var(--heading-ink); font-weight: 740; letter-spacing: -.047em; font-size: clamp(1.65rem, 1.22rem + 2.35cqi, 2.5rem); line-height: 1.12; }
 .section-title::after { content: ""; display: block; width: 3.5rem; height: 3px; margin: .85rem 0 0; border-radius: 2px; background: linear-gradient(90deg, var(--heading-ink), var(--brand-light)); }
 #abstract > p {
-  max-inline-size: 46.25rem;
-  padding-inline: clamp(0rem, 14cqi - 3.5rem, 3.375rem);
+  max-inline-size: none;
+  padding-inline: 0;
   font-size: clamp(.96875rem, .93rem + .2cqi, 1rem);
   line-height: 1.6;
   text-align: justify;
@@ -231,6 +259,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
 .foot-inner { padding-block: 1.45rem; display: flex; align-items: center; justify-content: space-between; gap: .7rem 1.5rem; flex-wrap: wrap; }
 .footer-lab { font-weight: 650; text-decoration: none; }
+footer.has-landmark { margin-top: clamp(4.5rem, 9vw, 7rem); }
+.foot-landmark { width: var(--page-width); margin-inline: auto; display: flex; justify-content: center; margin-top: calc(-1 * clamp(5.2rem, 11vw, 7.6rem)); margin-bottom: -.35rem; pointer-events: none; }
+.foot-landmark .brand-landmark { width: clamp(15rem, 34vw, 23rem); height: auto; display: block; }
 @media (max-width: 54rem) {
   .example { gap: 1.4rem; padding: 1.4rem; grid-template-columns: minmax(0, .9fr) minmax(0,1.35fr); }
 }
@@ -293,6 +324,8 @@ html[data-theme="dark"] :is(.brand img, .venue-logo):not([data-dark-src]) { back
 @media (max-width: 38rem) {
   .header-actions .theme-label { display: none; }
   .brand-landmark { width: min(20vw, 8rem); }
+  .partner-logo { height: calc(var(--logo-h, 1.7rem) * .8); }
+  .partners { gap: .6rem; padding-left: .6rem; }
 }
 @media (max-width: 32rem) {
   .bar:has(.works) .brand-landmark { display: none; }

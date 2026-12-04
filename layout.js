@@ -35,14 +35,12 @@ function renderPaper(paper) {
     return `<button type="button" class="figure-trigger ${className}" aria-haspopup="dialog" aria-label="${escape("Enlarge " + (label || "figure"))}">${content}</button>`;
   }
   function figureVisual(block, loading = "lazy") {
-    let visual = image(block.image, block.alt, `loading="${loading}"`, block.imageDark);
-    if (url(block.imageNarrow)) {
-      const narrow = url(block.imageNarrow);
-      const dark = url(block.imageNarrowDark);
-      const themes = dark ? ` data-light-srcset="${narrow}" data-dark-srcset="${dark}"` : "";
-      visual = `<picture><source media="(max-width: 40rem)" srcset="${narrow}"${themes}>${visual}</picture>`;
-    }
-    return figureButton(visual, block.alt || block.caption);
+    const label = block.alt || block.caption;
+    const wide = image(block.image, block.alt, `loading="${loading}"`, block.imageDark);
+    if (!url(block.imageNarrow)) return figureButton(wide, label);
+    const narrowLabel = block.narrowAlt || label;
+    const narrow = image(block.imageNarrow, narrowLabel, 'loading="lazy"', block.imageNarrowDark);
+    return figureButton(wide, label, "figure-wide") + figureButton(narrow, narrowLabel, "figure-narrow");
   }
 
   let chartGroup = 0;
@@ -51,7 +49,13 @@ function renderPaper(paper) {
     if (views.length) {
       const group = "chart-" + ++chartGroup;
       const panels = views.map((v, i) => `<div id="${group}-${i}" class="chart-view" data-panel${i ? " hidden" : ""}>${figureVisual(v, "eager")}</div>`).join("");
-      return `<figure class="paper-figure chart-views" data-panel-group>${panelPicker(group, block.viewLabel || "Chart view", views.map(v => v.label))}${panels}${caption(block.caption)}</figure>`;
+      const picker = panelPicker(group, block.viewLabel || "Chart view", views.map(v => v.label));
+      const metrics = `<div class="chart-metrics">${picker}${panels}</div>`;
+      const overview = block.narrowOverview;
+      const charts = url(overview?.image)
+        ? `<div class="chart-layout"><div class="chart-overview">${figureVisual(overview)}</div>${metrics}</div>`
+        : metrics;
+      return `<figure class="paper-figure chart-views" data-panel-group>${charts}${caption(block.caption)}</figure>`;
     }
     return url(block.image) ? `<figure class="paper-figure">${figureVisual(block)}${caption(block.caption)}</figure>` : "";
   }

@@ -8,7 +8,7 @@ defineSection({
         // Footage: RTV-Bench, DrivingCam_078. Charts redraw the paper's Figures 2, 4 and 5a.
         src: "assets/streamlog-overview.mp4",
         poster: "assets/streamlog-overview-poster.jpg",
-        alt: "StreamLoG paper overview, 68 seconds, silent. A drive from day to night introduces SCE and its paired cross-time and cross-state metrics. A scatter plot shows existing methods favoring either the current or the earlier state, with StreamLoG beyond their frontier at 47.5% and 47.3%. Animations then show how a departing frame becomes a compact record and how a gate decides whether to look back. Final charts show paired accuracy across query gaps and key/value storage growth over a 10,360-frame stream."
+        alt: "StreamLoG paper overview, 105 seconds, silent. A drive from day to night introduces SCE and its paired cross-time and cross-state metrics. A scatter plot shows existing methods favoring either the current or the earlier state, with StreamLoG beyond their frontier at 47.5% and 47.3%. Animations then show how a departing frame becomes a compact record and how a gate decides whether to look back. Final charts show paired accuracy across query gaps and key/value storage growth over a 10,360-frame stream."
       }
     },
     {

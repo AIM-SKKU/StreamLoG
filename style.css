@@ -216,8 +216,8 @@ figcaption, .table-note { margin: .55rem 0 0; color: var(--muted); font-size: va
 .section-title { margin: 0 0 clamp(1.4rem, 2.3vw, 2.1rem); text-align: left; color: var(--heading-ink); font-weight: 740; letter-spacing: -.047em; font-size: clamp(1.65rem, 1.22rem + 2.35cqi, 2.5rem); line-height: 1.12; }
 .section-title::after { content: ""; display: block; width: 3.5rem; height: 3px; margin: .85rem 0 0; border-radius: 2px; background: linear-gradient(90deg, var(--heading-ink), var(--brand-light)); }
 #abstract > p {
-  max-inline-size: none;
-  padding-inline: 0;
+  max-inline-size: clamp(70%, 35rem, 100%);
+  margin-inline: auto;
   font-size: clamp(.96875rem, .93rem + .2cqi, 1rem);
   line-height: 1.6;
   text-align: justify;
@@ -703,7 +703,13 @@ video.video-wide, .loop-media.video-wide > :is(video, img:only-child) { height: 
 .benchmark { margin-top: 1.1rem; }
 .benchmark-view > p { margin: 1rem 0; }
 .benchmark tr.ours { background: var(--tint); }
-.paper-figure:has(picture) .figure-trigger { width: 100%; padding: 0; overflow: hidden; }
+.paper-figure:has(.figure-narrow) { container: paper-plot / inline-size; }
+.paper-figure:has(.figure-narrow) .figure-trigger { padding: 0; overflow: hidden; }
+.paper-figure .figure-narrow, .chart-overview { display: none; }
+@container paper-plot (max-width: 38rem) {
+  .paper-figure .figure-wide { display: none; }
+  .paper-figure .figure-narrow { display: block; }
+}
 @media (max-width: 38rem) {
   .reading-notes { grid-template-columns: 1fr; gap: .9rem; }
   .benchmark .example-switch { max-width: 100%; }
@@ -716,7 +722,17 @@ video.video-wide, .loop-media.video-wide > :is(video, img:only-child) { height: 
 .story-split .reading-notes > div { padding-top: .65rem; border-width: 1px; }
 .story-split .reading-notes dt { margin-bottom: .2rem; }
 .story-split:has(.reading-notes) .figure-trigger { padding: .4rem; }
-.chart-views > .example-switch { display: flex; width: fit-content; margin: 0 0 .4rem auto; }
+.chart-metrics > .example-switch { display: flex; width: fit-content; margin: 0 0 .4rem auto; }
+/* Split the combined plot according to its available width, including in a resized desktop window. */
+@container paper-plot (max-width: 45rem) {
+  .chart-layout { display: grid; gap: 1rem; }
+  .chart-layout .chart-overview, .chart-layout .figure-narrow { display: block; }
+  .chart-layout .figure-wide { display: none; }
+  .chart-layout > * { min-width: 0; }
+}
+@container paper-plot (min-width: 35rem) and (max-width: 45rem) {
+  .chart-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
 .chart-view:not([hidden]) { animation: chart-appear .24s ease-out; }
 @keyframes chart-appear { from { opacity: .6; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chart-view:not([hidden]) { animation: none; } }

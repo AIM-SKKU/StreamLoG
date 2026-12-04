@@ -122,13 +122,19 @@ defineSection({
     {
       heading: "What does it cost to keep the past?",
       text: "Across 1,323 streams, StreamLoG uses about one sixteenth of raw FP16 KV storage per past frame. On a 1,024-frame stream, writing a frame takes 160 ms. The median time to the first answer token is about 196 ms with FP16 look-back and 45 ms on the recent-only route.",
+      narrowOverview: {
+        image: "assets/memory-growth-mobile.webp", imageDark: "assets/memory-growth-mobile-dark.webp",
+        alt: "KV storage growth over 10,360 frames and StreamLoG FP16 storage per past frame across 1,323 streams."
+      },
       viewLabel: "Latency metric",
       figureViews: [
         { label: "Write", image: "assets/memory-write.webp", imageDark: "assets/memory-write-dark.webp",
-          imageNarrow: "assets/memory-write-mobile.webp", imageNarrowDark: "assets/memory-write-mobile-dark.webp",
+          imageNarrow: "assets/memory-write-mobile.webp?v=2", imageNarrowDark: "assets/memory-write-mobile-dark.webp?v=2",
+          narrowAlt: "Mean write time per frame in milliseconds. StreamLoG FP16 takes 160 ms and INT8 takes 168 ms.",
           alt: "Memory growth and per-frame write times. StreamLoG writes a frame in 160 ms in FP16 and 168 ms in INT8." },
         { label: "TTFT", image: "assets/memory-latency.webp", imageDark: "assets/memory-latency-dark.webp",
-          imageNarrow: "assets/memory-latency-mobile.webp", imageNarrowDark: "assets/memory-latency-mobile-dark.webp",
+          imageNarrow: "assets/memory-latency-mobile.webp?v=2", imageNarrowDark: "assets/memory-latency-mobile-dark.webp?v=2",
+          narrowAlt: "Median time to first token in milliseconds. StreamLoG takes 196 ms in FP16, 213 ms in INT8, or 45 ms using recent frames alone.",
           alt: "Memory growth and median time to first token. StreamLoG takes 196 ms with FP16 look-back, 213 ms with INT8 look-back, and 45 ms with recent frames alone." }
       ],
       caption: "Figure 5. Storage includes the retrieval index and excludes the recent window. The box marks the middle 50% of streams, the line the median, and the whiskers the 10th and 90th percentiles. Latency was measured at 1 fps on LLaVA-OneVision-7B with one RTX A6000."
